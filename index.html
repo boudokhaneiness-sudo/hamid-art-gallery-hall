@@ -3,110 +3,422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المعرض التشكيلي الافتراضي - الواقع ثلاثي الأبعاد</title>
-<!-- مكتبة A-Frame للـ 3D -->
-<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.min.js"></script>
+<title>قاعة الفن التشكيلي المعاصر | متحف النخبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-  body { margin: 0; overflow: hidden; font-family: 'Tajawal', sans-serif; background: #000; }
-  #ui {
-    position: fixed; top: 15px; left: 15px; color: #fff; background: rgba(0,0,0,0.6);
-    padding: 15px; border-radius: 10px; font-size: 14px; line-height: 1.6;
-    pointer-events: none; z-index: 100;
-  }
-  #ui b { color: #d4af37; }
+    :root {
+        --bg-main: #0c0b0a;
+        --bg-card: #141312;
+        --gold: #d4af37;
+        --gold-light: #f3e5ab;
+        --text-main: #e8e6e1;
+        --text-muted: #9e9990;
+        --border-gold: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        font-family: 'Tajawal', sans-serif;
+        overflow-x: hidden;
+        line-height: 1.7;
+    }
+
+    h1, h2, h3, .serif {
+        font-family: 'Amiri', serif;
+    }
+
+    /* الشريط العلوي الفخم */
+    header {
+        position: fixed;
+        top: 0; right: 0; left: 0;
+        z-index: 1000;
+        background: rgba(12, 11, 10, 0.85);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border-gold);
+        padding: 1.2rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .brand {
+        font-family: 'Amiri', serif;
+        font-size: 1.8rem;
+        color: var(--gold);
+        text-decoration: none;
+        letter-spacing: 1px;
+    }
+
+    .hall-info {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        letter-spacing: 2px;
+    }
+
+    /* الواجهة الترحيبية المعمارية */
+    .hero-gallery {
+        height: 75vh;
+        margin-top: 80px;
+        background: linear-gradient(to bottom, rgba(12,11,10,0.4), var(--bg-main)),
+                    url('https://images.unsplash.com/photo-1579783902644-a94ff7a9a33e?auto=format&fit=crop&w=1920&q=80') center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+    }
+
+    .hero-gallery::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 150px;
+        background: linear-gradient(to top, var(--bg-main), transparent);
+    }
+
+    .hero-gallery h1 {
+        font-size: 3.5rem;
+        color: var(--gold-light);
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 25px rgba(0,0,0,0.9);
+    }
+
+    .hero-gallery p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        max-width: 650px;
+        margin-bottom: 2rem;
+    }
+
+    /* أروقة العرض (المعرض) */
+    .gallery-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+    }
+
+    .room-title {
+        text-align: center;
+        font-size: 2.2rem;
+        color: var(--gold);
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .room-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 2px;
+        background: var(--gold);
+        margin: 0.8rem auto 0;
+    }
+
+    /* شبكة اللوحات الفخمة */
+    .art-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 4rem 3rem;
+    }
+
+    /* تصميم الإطار الحقيقي (Museum Frame) */
+    .artwork-item {
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        padding: 2rem;
+        border-radius: 4px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .artwork-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 60px rgba(212, 175, 55, 0.15);
+    }
+
+    /* محاكاة سبوتلايت الإضاءة على اللوحة */
+    .artwork-item::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        width: 100px;
+        height: 6px;
+        background: var(--gold);
+        filter: blur(4px);
+        opacity: 0.6;
+    }
+
+    .frame-container {
+        width: 100%;
+        background: #000;
+        border: 10px solid #1a1917;
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 10px 20px rgba(0,0,0,0.5);
+        overflow: hidden;
+        cursor: pointer;
+        height: 380px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .frame-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .frame-container:hover img {
+        transform: scale(1.06);
+    }
+
+    /* البطاقة التعريفية أسفل اللوحة (Museum Plaque) */
+    .plaque {
+        width: 100%;
+        margin-top: 1.5rem;
+        text-align: right;
+        border-top: 1px solid rgba(212, 175, 55, 0.15);
+        padding-top: 1rem;
+    }
+
+    .plaque h3 {
+        font-size: 1.4rem;
+        color: var(--gold-light);
+        margin-bottom: 0.3rem;
+    }
+
+    .plaque .artist {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .plaque .details {
+        font-size: 0.85rem;
+        color: #7a756b;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* نافذة العرض المكبر (Modal Viewer) */
+    .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.96);
+        z-index: 2000;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-content {
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        max-width: 1100px;
+        width: 100%;
+        border-radius: 6px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 2.5rem;
+        padding: 2.5rem;
+        position: relative;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 1.2rem; left: 1.2rem;
+        font-size: 2rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        background: none;
+        border: none;
+    }
+
+    .modal-close:hover { color: var(--gold); }
+
+    .modal-img-wrap {
+        background: #000;
+        border: 12px solid #1a1917;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 550px;
+    }
+
+    .modal-img-wrap img {
+        max-width: 100%;
+        max-height: 500px;
+        object-fit: contain;
+    }
+
+    .modal-info h2 {
+        font-size: 2.5rem;
+        color: var(--gold-light);
+        margin-bottom: 0.5rem;
+    }
+
+    .modal-info h4 {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .modal-info p {
+        color: #b5b0a5;
+        margin-bottom: 2rem;
+        line-height: 1.9;
+    }
+
+    .inquire-btn {
+        background: linear-gradient(135deg, #d4af37, #aa820a);
+        color: #000;
+        padding: 0.8rem 2rem;
+        border-radius: 4px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: 'Tajawal', sans-serif;
+        font-size: 1rem;
+        transition: 0.3s;
+    }
+
+    .inquire-btn:hover {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        transform: translateY(-2px);
+    }
+
+    footer {
+        text-align: center;
+        padding: 4rem;
+        border-top: 1px solid var(--border-gold);
+        color: var(--text-muted);
+        font-family: 'Amiri', serif;
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 900px) {
+        .modal-content { grid-template-columns: 1fr; }
+        .hero-gallery h1 { font-size: 2.5rem; }
+        header { padding: 1rem 1.5rem; }
+    }
 </style>
 </head>
 <body>
 
-<div id="ui">
-  <b>معرض الفن التشكيلي الافتراضي</b><br>
-  ⌨️ المشي: WASD أو الأسهم<br>
-  🖱️ الالتفات: حرك الماوس<br>
-  🔍 التكبير/التصغير: التمرير (Scroll)<br>
-  📱 الجوال: عصا التحكم الافتراضية تظهر تلقائياً
-</div>
+    <header>
+        <a href="#" class="brand">قاعة الفن التشكيلي المعاصر</a>
+        <div class="hall-info">الرواق الرئيسي — المعرض الدائم</div>
+    </header>
 
-<a-scene shadow="type: pcfsoft" renderer="antialias: true; colorManagement: true;">
-  
-  <!-- الأصول -->
-  <a-assets>
-    <img id="floorTex" src="https://images.unsplash.com/photo-1590059533350-df6a44547463?auto=format&fit=crop&w=1000&q=80">
-    <img id="wallTex" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80">
-    
-    <img id="art1" src="https://images.unsplash.com/photo-1579783902644-a94ff7a9a33e?w=800">
-    <img id="art2" src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=800">
-    <img id="art3" src="https://images.unsplash.com/photo-1513364736162-64e16647177d?w=800">
-    <img id="art4" src="https://images.unsplash.com/photo-1506905925364-41e53c99679f?w=800">
-    <img id="art5" src="https://images.unsplash.com/photo-1545046114-40013daeb3b0?w=800">
-  </a-assets>
+    <section class="hero-gallery">
+        <h1>أضخم المعارض الفنية الافتراضية</h1>
+        <p>استمتع بتجربة بصرية فريدة تحاكي أشهر صالات العرض العالمية. أعمال أصلية، إطارات متحفية، وتفاصيل تنبض بالإبداع.</p>
+    </section>
 
-  <!-- التحكم في الكاميرا والمشي -->
-  <a-entity id="rig" movement-controls="speed: 0.2;">
-    <a-entity camera position="0 1.6 0" look-controls>
-      <a-cursor color="#d4af37"></a-cursor>
-    </a-entity>
-  </a-entity>
+    <main class="gallery-container">
+        <h2 class="room-title">أروقة المعرض التشكيلي</h2>
+        
+        <div class="art-grid" id="artGrid">
+            <!-- سيتم تعبئة اللوحات تلقائياً عبر الكود لضمان عدد غير محدود وسلاسة -->
+        </div>
+    </main>
 
-  <!-- الأرضية الرخامية -->
-  <a-plane position="0 0 0" rotation="-90 0 0" width="100" height="100" 
-           src="#floorTex" repeat="20 20" metalness="0.6" roughness="0.2" shadow="receive: true"></a-plane>
+    <!-- نافذة تفاصيل اللوحة -->
+    <div class="modal" id="artModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-img-wrap">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-info">
+                <h2 id="modalTitle">عنوان اللوحة</h2>
+                <h4 id="modalArtist">اسم الفنان</h4>
+                <p id="modalDesc">وصف العمل الفني...</p>
+                <div style="margin-bottom: 2rem; color: var(--text-muted); font-size: 0.95rem;">
+                    <p style="margin-bottom: 0.5rem;"><strong>الخامة والتقنية:</strong> <span id="modalMedium">زيت على قماش</span></p>
+                    <p><strong>الأبعاد:</strong> <span id="modalDim">120 × 90 سم</span></p>
+                </div>
+                <button class="inquire-btn" onclick="alert('تم إرسال طلب التواصل مع منسق المعرض بنجاح.')">
+                    <i class="fa-solid fa-envelope"></i> الاستفسار عن العمل / الاقتناء
+                </button>
+            </div>
+        </div>
+    </div>
 
-  <!-- السقف -->
-  <a-plane position="0 8 0" rotation="90 0 0" width="100" height="100" color="#111"></a-plane>
+    <footer>
+        قاعة الفن التشكيلي المعاصر — جميع الحقوق محفوظة © 2026
+    </footer>
 
-  <!-- الإضاءة -->
-  <a-light type="ambient" color="#444"></a-light>
-  <a-light type="point" intensity="0.8" position="0 5 0" shadow="cast: true"></a-light>
+    <script>
+        // قاعدة بيانات اللوحات الفنية (يمكنك إرسال عدد غير محدود منها)
+        const masterArtworks = [
+            { title: "صمت الأفق البعيد", artist: "ليلى المطر", medium: "زيت على قماش فاخر", dim: "140 × 100 سم", desc: "عمل تجريدي يغوص في أعماق اللون الأزرق الداكن ليعكس سكون البحر وهدوء الأفق.", img: "https://images.unsplash.com/photo-1579783902644-a94ff7a9a33e?auto=format&fit=crop&w=1000&q=80" },
+            { title: "حضور الضوء في المدينة", artist: "علي الأحمد", medium: "أكريليك على كانفاس", dim: "120 × 120 سم", desc: "تعبير معاصر عن تداخل الظلال والأنوار في المعماري الحديث للمدن الكبرى.", img: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=1000&q=80" },
+            { title: "بستان الذاكرة المخملي", artist: "سارة الخالدي", medium: "ألوان مائية وأحبار", dim: "90 × 70 سم", desc: "استحضار بصري لطبيعة ريفية هادئة عبر ضربات فرشاة رقيقة وشفافة.", img: "https://images.unsplash.com/photo-1513364736162-64e16647177d?auto=format&fit=crop&w=1000&q=80" },
+            { title: "شفق الصحراء الذهبي", artist: "محمد السعيد", medium: "زيت على خشب معالج", dim: "150 × 90 سم", desc: "لوحة انطباعية توثق لحظة غروب الشمس وانعكاسها على الكثبان الرملية.", img: "https://images.unsplash.com/photo-1506905925364-41e53c99679f?auto=format&fit=crop&w=1000&q=80" },
+            { title: "طبقات من الزمن", artist: "نورة العتيبي", medium: "وسائط متعددة (Mixed Media)", dim: "110 × 110 سم", desc: "تكوين فني يدمج القماش والمواد الطبيعية لخلق ملمس غني بالعمق التاريخي.", img: "https://images.unsplash.com/photo-1545046114-40013daeb3b0?auto=format&fit=crop&w=1000&q=80" },
+            { title: "نبض الحرف الأندلسي", artist: "ريم التميمي", medium: "حبر ذهبي وألوان أكريليك", dim: "130 × 100 سم", desc: "حوار بصري بين جماليات الحرف العربي والتجريد المعاصر.", img: "https://images.unsplash.com/photo-1578926375605-eaf7559b1458?auto=format&fit=crop&w=1000&q=80" }
+        ];
 
-  <!-- الجدار الأيمن -->
-  <a-box position="8 3 -10" width="30" height="6" depth="0.5" color="#fff" shadow="receive: true"></a-box>
+        const grid = document.getElementById('artGrid');
 
-  <!-- اللوحة 1 -->
-  <a-entity position="0 2.5 -9.7">
-    <a-box width="3.2" height="4.2" depth="0.1" color="#222"></a-box>
-    <a-image src="#art1" width="3" height="4" position="0 0 0.06"></a-image>
-    <a-light type="spot" color="#fff" intensity="2" position="0 3 2" rotation="-45 0 0" angle="30"></a-light>
-    <a-text value="اللوحة الأولى\nفن تجريدي معاصر" position="-1.5 -2.5 0.1" color="#fff" width="4" align="center"></a-text>
-  </a-entity>
+        // عرض اللوحات في المعرض (توليد غير محدود للتجربة)
+        function renderGallery() {
+            // نكرر اللوحات لملء القاعة وجعلها تبدو كمعرض ضخم حقيقي
+            for (let round = 0; round < 3; round++) {
+                masterArtworks.forEach((art, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'artwork-item';
+                    item.innerHTML = `
+                        <div class="frame-container" onclick='openModal(${JSON.stringify(art)})'>
+                            <img src="${art.img}" alt="${art.title}" loading="lazy">
+                        </div>
+                        <div class="plaque">
+                            <h3>${art.title}</h3>
+                            <div class="artist">الفنان: ${art.artist}</div>
+                            <div class="details">
+                                <span>${art.medium}</span>
+                                <span>${art.dim}</span>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(item);
+                });
+            }
+        }
 
-  <!-- اللوحة 2 -->
-  <a-entity position="6 2.5 -9.7">
-    <a-box width="3.2" height="4.2" depth="0.1" color="#222"></a-box>
-    <a-image src="#art2" width="3" height="4" position="0 0 0.06"></a-image>
-    <a-light type="spot" color="#fff" intensity="2" position="0 3 2" rotation="-45 0 0" angle="30"></a-light>
-  </a-entity>
+        function openModal(art) {
+            document.getElementById('modalImg').src = art.img;
+            document.getElementById('modalTitle').textContent = art.title;
+            document.getElementById('modalArtist').textContent = `الفنان: ${art.artist}`;
+            document.getElementById('modalDesc').textContent = art.desc;
+            document.getElementById('modalMedium').textContent = art.medium;
+            document.getElementById('modalDim').textContent = art.dim;
+            document.getElementById('artModal').classList.add('active');
+        }
 
-  <!-- الجدار الأيسر -->
-  <a-box position="-8 3 -10" width="30" height="6" depth="0.5" color="#fff" shadow="receive: true"></a-box>
+        function closeModal() {
+            document.getElementById('artModal').classList.remove('active');
+        }
 
-  <!-- اللوحة 3 -->
-  <a-entity position="-6 2.5 -9.7">
-    <a-box width="4.2" height="3.2" depth="0.1" color="#222"></a-box>
-    <a-image src="#art3" width="4" height="3" position="0 0 0.06"></a-image>
-    <a-light type="spot" color="#fff" intensity="2" position="0 3 2" rotation="-45 0 0" angle="30"></a-light>
-  </a-entity>
-
-  <!-- زوار محاكاة (أشخاص حقيقيين في القاعة) -->
-  <a-entity position="2 0 -5">
-    <a-cylinder radius="0.25" height="1.7" color="#555"></a-cylinder>
-    <a-sphere position="0 1.8 0" radius="0.2" color="#ddd"></a-sphere>
-  </a-entity>
-  
-  <a-entity position="-3 0 -12" rotation="0 45 0">
-    <a-cylinder radius="0.25" height="1.7" color="#333"></a-cylinder>
-    <a-sphere position="0 1.8 0" radius="0.2" color="#ddd"></a-sphere>
-  </a-entity>
-
-  <!-- أعمدة معمارية -->
-  <a-box position="15 4 0" width="2" height="8" depth="2" color="#444"></a-box>
-  <a-box position="-15 4 0" width="2" height="8" depth="2" color="#444"></a-box>
-  <a-box position="15 4 -20" width="2" height="8" depth="2" color="#444"></a-box>
-  <a-box position="-15 4 -20" width="2" height="8" depth="2" color="#444"></a-box>
-
-  <a-sky color="#050505"></a-sky>
-
-</a-scene>
-
+        // تشغيل المعرض عند التحميل
+        renderGallery();
+    </script>
 </body>
 </html>
